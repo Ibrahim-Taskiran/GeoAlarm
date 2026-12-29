@@ -65,7 +65,7 @@ private val darkMapStyle = """
   {"elementType":"labels.text.fill","stylers":[{"color":"#8ec3b9"}]},
   {"elementType":"labels.text.stroke","stylers":[{"color":"#1a3646"}]},
   {"featureType":"administrative.country","elementType":"geometry.stroke","stylers":[{"color":"#4b6878"}]},
-  {"featureType":"land_parcel","elementType":"labels.text.fill","stylers":[{"color":"#64779e"}]},
+  {"featureType":"administrative.land_parcel","elementType":"labels.text.fill","stylers":[{"color":"#64779e"}]},
   {"featureType":"poi","elementType":"geometry","stylers":[{"color":"#283d6a"}]},
   {"featureType":"poi","elementType":"labels.text.fill","stylers":[{"color":"#6f9ba5"}]},
   {"featureType":"poi.park","elementType":"geometry.fill","stylers":[{"color":"#023e58"}]},
@@ -125,8 +125,8 @@ fun GeoAlarmApp() {
 
     // ── Alarm state ──────────────────────
     var thresholdMeters by remember { mutableFloatStateOf(500f) }
-    var isAlarmActive by remember { mutableStateOf(false) }
-    var isAlarmTriggered by remember { mutableStateOf(false) }
+    var isAlarmActive by remember { mutableStateOf(LocationService.isTracking) }
+    var isAlarmTriggered by remember { mutableStateOf(LocationService.isTriggered) }
 
     // ── Camera ───────────────────────────
     val cameraPositionState = rememberCameraPositionState {
@@ -158,12 +158,17 @@ fun GeoAlarmApp() {
                     LocationService.ACTION_ALARM_TRIGGERED -> {
                         isAlarmTriggered = true
                     }
+                    LocationService.ACTION_STOPPED -> {
+                        isAlarmActive = false
+                        isAlarmTriggered = false
+                    }
                 }
             }
         }
         val filter = IntentFilter().apply {
             addAction(LocationService.ACTION_DISTANCE_UPDATE)
             addAction(LocationService.ACTION_ALARM_TRIGGERED)
+            addAction(LocationService.ACTION_STOPPED)
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
