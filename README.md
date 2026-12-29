@@ -92,18 +92,25 @@ GeoAlarm/
 
 2. **Google Maps API Key ayarlayın:**
 
-   `app/src/main/AndroidManifest.xml` dosyasında kendi API Key'inizi girin:
-   ```xml
-   <meta-data
-       android:name="com.google.android.geo.API_KEY"
-       android:value="YOUR_API_KEY_HERE" />
+   Proje kökündeki `local.properties` dosyasına (Git'e eklenmez) kendi API Key'inizi yazın:
+   ```properties
+   MAPS_API_KEY=YOUR_API_KEY_HERE
    ```
 
-   > API Key almak için: [Google Cloud Console](https://console.cloud.google.com/) → Maps SDK for Android
+   Manifest'i düzenlemeniz gerekmez; anahtar derleme sırasında eklenir. Anahtar yoksa uygulama derlenir ama harita boş görünür.
 
-3. **Android Studio'da açın** ve Gradle Sync yapın.
+   > API Key almak için: [Google Cloud Console](https://console.cloud.google.com/) → Maps SDK for Android.
+   > Anahtarı `com.ibrahim.geoalarm` paket adı ve SHA-1 imzanızla sınırlayın.
 
-4. **Run ▶️** butonuna basarak cihaz veya emülatöre yükleyin.
+3. **(İsteğe bağlı) Firebase dosyası:**
+
+   `app/google-services.json` Git'e eklenmez. Derleme şu an bu dosyayı kullanmaz; yalnız Firebase eklerseniz gerekir.
+   Gerçek dosyayı almak için: [Firebase Console](https://console.firebase.google.com/) → Proje ayarları → Genel → Uygulamalarınız →
+   `google-services.json` indir → `app/` klasörüne koyun. Biçim örneği: `app/google-services.example.json`.
+
+4. **Android Studio'da açın** ve Gradle Sync yapın.
+
+5. **Run ▶️** butonuna basarak cihaz veya emülatöre yükleyin.
 
 ---
 

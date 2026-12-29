@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "596420740117",
-    "project_id": "geoalarm-f7142",
-    "storage_bucket": "geoalarm-f7142.firebasestorage.app"
+    "project_number": "000000000000",
+    "project_id": "your-project-id",
+    "storage_bucket": "your-project-id.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:596420740117:android:d020b4a380414e0da63a1c",
+        "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
         "android_client_info": {
           "package_name": "com.ibrahim.geoalarm"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBTAdE2CTVCxCg4T1VUSirwoIbNDdaoxQY"
+          "current_key": "YOUR_API_KEY_HERE"
         }
       ],
       "services": {
