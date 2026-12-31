@@ -1,164 +1,119 @@
-<p align="center">
-  <img src="https://img.icons8.com/3d-fluency/94/marker.png" width="80" alt="GeoAlarm Logo"/>
-</p>
-
 <h1 align="center">GeoAlarm</h1>
 
 <p align="center">
-  <b>Konum Bazlı Akıllı Alarm Uygulaması</b><br/>
-  Hedefe yaklaştığınızda sizi uyandıran, modern ve kullanıcı dostu Android uygulaması.
+  🇹🇷 <b>Türkçe</b> · 🇬🇧 <a href="README.en.md">English</a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white" alt="Platform"/>
-  <img src="https://img.shields.io/badge/Language-Kotlin-7F52FF?logo=kotlin&logoColor=white" alt="Language"/>
-  <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white" alt="UI"/>
-  <img src="https://img.shields.io/badge/Maps-Google%20Maps-4285F4?logo=googlemaps&logoColor=white" alt="Maps"/>
-  <img src="https://img.shields.io/badge/Min%20SDK-24%20(Android%207.0)-brightgreen" alt="Min SDK"/>
-  <img src="https://img.shields.io/badge/License-MIT-blue" alt="License"/>
+  <b>Hedefe yaklaşınca çalan konum bazlı Android alarmı.</b><br>
+  Otobüste ya da trende uyuyakalsanız bile durağınızı kaçırmayın.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Android%207.0%2B-3DDC84?logo=android&logoColor=white" alt="Platform: Android 7.0 ve üzeri">
+  <img src="https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white" alt="Dil: Kotlin">
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white" alt="Arayüz: Jetpack Compose">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Lisans-MIT-blue" alt="Lisans: MIT"></a>
 </p>
 
 ---
 
-## 📖 Hakkında
+## Nasıl çalışır?
 
-**GeoAlarm**, toplu taşımada, uzun yolculuklarda veya günlük hayatta belirlediğiniz bir konuma yaklaştığınızda sizi otomatik olarak uyaran bir Android uygulamasıdır. Artık durağınızı kaçırma veya dönüş noktanızı geçme derdi yok!
+Haritada hedefi seçersiniz, alarm mesafesini ayarlarsınız ve telefonu cebinize koyarsınız. GeoAlarm hedefe olan mesafeyi arka planda izler. Seçtiğiniz mesafeye girdiğinizde ses, titreşim ve bildirimle uyarır; siz durdurana kadar çalar.
 
-### Kullanım Senaryoları
+## Özellikler
 
-| Senaryo | Açıklama |
-|---|---|
-| 🚌 **Otobüs / Metro** | İneceğiniz durağa yaklaşınca alarm çalar |
-| 🚗 **Uzun Yolculuk** | Dinlenme tesisine veya varış noktasına yaklaşınca uyarır |
-| 🏠 **Eve Dönüş** | Eve yaklaştığınızda hatırlatma alın |
-| 📍 **Buluşma Noktası** | Belirtilen lokasyona yaklaşınca bildirim |
+- **Haritadan hedef seçimi:** hedef noktaya uzun basmanız yeterli. Alarm alanı haritada daire olarak görünür.
+- **Ayarlanabilir mesafe:** 100 m ile 5 km arasında, 100 m adımlarla.
+- **Arka planda takip:** ön plan servisi sayesinde ekran kapalıyken de sürer. Kalan mesafe bildirimde görünür.
+- **Sessiz modda da çalar:** ses, telefonun alarm kanalından döngüde verilir. Alarm sesi seçili değilse zil ya da bildirim sesi denenir.
+- **Bildirimden kontrol:** uygulamayı açmadan takibi iptal edebilir ya da alarmı durdurabilirsiniz.
+- **Kopmaya dayanıklı:** 30 saniye konum gelmezse konum isteği otomatik yenilenir.
+- **Koyu arayüz:** Material 3 ve koyu harita stili.
 
----
+## Kullanım
 
-## ✨ Özellikler
+1. Uygulamayı açın, konum ve bildirim izinlerini verin.
+2. Sağ üstteki konum düğmesine basın. Alarmı başlatmak için mevcut konumunuz gerekir.
+3. Haritada hedefe **uzun basın**.
+4. Alt paneldeki kaydırıcıyla alarm mesafesini seçin.
+5. **Alarmı Başlat**'a basın.
+6. Alarm çalınca **Alarmı Durdur**'a basın.
 
-- 🗺️ **Tam Ekran Harita** — Dark-styled Google Maps ile modern görünüm
-- 📍 **Anlık Konum Takibi** — GPS ile yüksek doğrulukta konum belirleme
-- 🎯 **Hedef Seçimi** — Haritada uzun basarak hedef belirleme
-- 📏 **Ayarlanabilir Mesafe Eşiği** — 100m ile 5km arasında slider ile ayarlama
-- ⭕ **Görsel Yarıçap** — Hedef etrafında seçilen mesafe kadar yarı-saydam daire
-- 🔔 **Alarm Sistemi** — Eşik mesafeye girildiğinde ses + titreşim + bildirim
-- 🔄 **Arkaplan Çalışma** — Foreground Service ile uygulama kapalıyken bile takip
-- 📊 **Canlı Mesafe Bilgisi** — Anlık mesafe ve eşik değeri info kartlarında gösterilir
-- 🎨 **Modern UI** — Glassmorphism, animasyonlar, gradient'ler ile premium tasarım
-
----
-
-## 🏗️ Mimari & Teknoloji
-
-```
-GeoAlarm/
-├── ui/theme/
-│   ├── Color.kt          # Cyan/Blue dark renk paleti
-│   ├── Theme.kt           # Material3 dark theme + edge-to-edge
-│   └── Type.kt            # Özel tipografi tanımları
-├── MainActivity.kt        # Ana ekran: Harita + BottomSheet + Slider + Kontroller
-├── LocationService.kt     # Foreground Service: sürekli konum takibi
-└── AlarmHelper.kt         # Alarm: ses, titreşim, bildirim yönetimi
-```
-
-| Teknoloji | Versiyon | Kullanım Amacı |
-|---|---|---|
-| **Kotlin** | 2.0.21 | Uygulama dili |
-| **Jetpack Compose** | BOM 2024.09 | Deklaratif UI |
-| **Material3** | — | Tasarım sistemi |
-| **Google Maps Compose** | 8.1.0 | Harita görüntüleme |
-| **Play Services Location** | 21.3.0 | GPS konum servisi |
-| **Lifecycle Service** | 2.10.0 | Foreground service yönetimi |
-
----
-
-## 🚀 Kurulum
+## Kurulum
 
 ### Gereksinimler
 
-- Android Studio Ladybug (2024.2+) veya üzeri
-- JDK 11+
-- Android SDK 24+ (min) / 36 (target)
-- Google Maps API Key
+| Gereken | Sürüm |
+| --- | --- |
+| Android Studio | Otter 3 Feature Drop (2025.2.3) ya da üzeri |
+| JDK | 17 ya da üzeri (Android Studio ile gelen yeterli) |
+| Android SDK | Platform 36.1; uygulama Android 7.0 (API 24) ve üzerinde çalışır |
+| Google Maps API anahtarı | Maps SDK for Android |
 
 ### Adımlar
 
-1. **Repoyu klonlayın:**
+1. Repoyu klonlayın:
+
    ```bash
    git clone https://github.com/Ibrahim-Taskiran/GeoAlarm.git
    cd GeoAlarm
    ```
 
-2. **Google Maps API Key ayarlayın:**
+2. [Google Cloud Console](https://console.cloud.google.com/) üzerinden **Maps SDK for Android** için anahtar alın. Proje kökündeki `local.properties` dosyasına ekleyin:
 
-   Proje kökündeki `local.properties` dosyasına (Git'e eklenmez) kendi API Key'inizi yazın:
    ```properties
    MAPS_API_KEY=YOUR_API_KEY_HERE
    ```
 
-   Manifest'i düzenlemeniz gerekmez; anahtar derleme sırasında eklenir. Anahtar yoksa uygulama derlenir ama harita boş görünür.
+   Bu dosya Git'e girmez, anahtar derleme sırasında manifeste eklenir. Anahtar yoksa uygulama derlenir ama harita boş görünür. Anahtarı `com.ibrahim.geoalarm` paket adı ve SHA-1 imzanızla sınırlayın.
 
-   > API Key almak için: [Google Cloud Console](https://console.cloud.google.com/) → Maps SDK for Android.
-   > Anahtarı `com.ibrahim.geoalarm` paket adı ve SHA-1 imzanızla sınırlayın.
+3. Projeyi Android Studio'da açıp **Run**'a basın ya da komut satırından derleyin:
 
-3. **(İsteğe bağlı) Firebase dosyası:**
+   ```bash
+   ./gradlew assembleDebug
+   ```
 
-   `app/google-services.json` Git'e eklenmez. Derleme şu an bu dosyayı kullanmaz; yalnız Firebase eklerseniz gerekir.
-   Gerçek dosyayı almak için: [Firebase Console](https://console.firebase.google.com/) → Proje ayarları → Genel → Uygulamalarınız →
-   `google-services.json` indir → `app/` klasörüne koyun. Biçim örneği: `app/google-services.example.json`.
+   APK `app/build/outputs/apk/debug/app-debug.apk` yoluna yazılır.
 
-4. **Android Studio'da açın** ve Gradle Sync yapın.
+> `app/google-services.example.json` yalnızca Firebase eklemek isteyenler için biçim örneğidir. Derleme Firebase kullanmaz.
 
-5. **Run ▶️** butonuna basarak cihaz veya emülatöre yükleyin.
+## Teknik yapı
 
----
+| Dosya | Görev |
+| --- | --- |
+| `MainActivity.kt` | Harita, alt panel, izin ekranı ve alarm düğmeleri |
+| `LocationService.kt` | Ön plan servisi: 5 saniyede bir konum ister, mesafeyi ölçer, eşikte alarmı bir kez tetikler |
+| `AlarmHelper.kt` | Alarm sesi, titreşim ve bildirimler |
+| `ui/theme/` | Renkler, tipografi ve Material 3 teması |
 
-## 📱 Kullanım Kılavuzu
+**Kullanılanlar:** Kotlin, Jetpack Compose, Material 3, Maps Compose 8.1.0, Play Services Location 21.3.0, Lifecycle Service 2.10.0.
 
-```
-1. Uygulama açılır → Konum izni iste → "İzin Ver"
-2. Sağ üst 📍 butonuna bas → Mevcut konumun haritada gösterilir
-3. Haritada hedef noktaya UZUN BAS → Hedef marker + radius daire belirir
-4. Alt paneldeki SLIDER ile alarm mesafesini ayarla (100m – 5km)
-5. "Alarmı Başlat" butonuna bas → Takip başlar
-6. Hedefe yaklaştığında → 🔔 Alarm çalar + 📳 Titreşim + 📩 Bildirim
-7. "Alarmı Durdur" butonuna bas → Her şey durur
-```
+## İzinler ve gizlilik
 
----
+GeoAlarm'ın sunucusu yoktur. Uygulama konumunuzu kaydetmez ve bir yere göndermez. Harita ve konum hizmetini Google Play Hizmetleri sağlar.
 
-## 📋 İzinler
-
-| İzin | Açıklama |
-|---|---|
-| `ACCESS_FINE_LOCATION` | GPS ile hassas konum |
-| `ACCESS_COARSE_LOCATION` | Yaklaşık konum |
-| `ACCESS_BACKGROUND_LOCATION` | Arkaplan konum takibi |
-| `FOREGROUND_SERVICE` | Arkaplan servisi çalıştırma |
-| `FOREGROUND_SERVICE_LOCATION` | Konum tabanlı servis |
-| `POST_NOTIFICATIONS` | Bildirim gösterme (Android 13+) |
+| İzin | Neden |
+| --- | --- |
+| `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION` | Hedefe olan mesafeyi ölçmek |
+| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_LOCATION` | Ekran kapalıyken takibi sürdürmek |
+| `ACCESS_BACKGROUND_LOCATION` | Manifestte tanımlıdır, uygulama şu an bu izni istemez |
+| `POST_NOTIFICATIONS` | Takip ve alarm bildirimi (Android 13+) |
 | `VIBRATE` | Titreşim |
-| `INTERNET` | Harita tile'ları yükleme |
+| `INTERNET` | Haritayı yüklemek |
 
----
+## Bilinen sınırlar
 
-## 🤝 Katkıda Bulunma
+- Mesafe kuş uçuşu ölçülür, yol mesafesi değildir. Hızlı yolculukta daha geniş bir alarm mesafesi seçin.
+- Metro ve tünel gibi GPS'in zayıf olduğu yerlerde alarm gecikebilir ya da çalmayabilir.
+- Telefon yeniden başlatılırsa takip kendiliğinden sürmez.
+- Aynı anda tek hedef izlenir. Arayüz yalnızca Türkçedir.
 
-1. Bu repoyu **fork** edin
-2. Yeni bir branch oluşturun: `git checkout -b feature/yeni-ozellik`
-3. Değişikliklerinizi commit edin: `git commit -m "Yeni özellik eklendi"`
-4. Branch'inizi push edin: `git push origin feature/yeni-ozellik`
-5. **Pull Request** açın
+## Katkı
 
----
+Hata bildirimi ve öneri için [issue](https://github.com/Ibrahim-Taskiran/GeoAlarm/issues) açabilir, değişiklik için repoyu fork edip pull request gönderebilirsiniz.
 
-## 📄 Lisans
+## Lisans
 
-Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.
-
----
-
-<p align="center">
-  <b>⭐ Projeyi beğendiyseniz yıldız vermeyi unutmayın!</b>
-</p>
+[MIT](LICENSE)
